@@ -126,11 +126,6 @@ namespace VolumetricCloud
                 material.SetTexture("DetailNoiseTex", noise.DetailTexture);
                 material.SetTexture("BlueNoise", volumetricCloudRenderer.blueNoise);
 
-                Vector3 size = volumetricCloudRenderer.container.localScale;
-                int width = Mathf.CeilToInt(size.x);
-                int height = Mathf.CeilToInt(size.y);
-                int depth = Mathf.CeilToInt(size.z);
-
                 volumetricCloudRenderer.numStepsLight = Mathf.Max(1, volumetricCloudRenderer.numStepsLight);
 
                 material.SetFloat("scale", volumetricCloudRenderer.cloudScale);
@@ -138,14 +133,13 @@ namespace VolumetricCloud
                 material.SetFloat("densityOffset", volumetricCloudRenderer.densityOffset);
                 material.SetColor("cloudColor", volumetricCloudRenderer.cloudColor);
 
-                // TODO: use volumetricCloudRenderer.sunLightTransform instead of hardcoding straight up
+                // TODO: drive from a directional light instead of hardcoding straight up
                 material.SetVector("_CloudsSunDirection", Vector3.up);
                 material.SetFloat("sunlightBrightness", volumetricCloudRenderer.sunlightBrightness);
 
                 material.SetFloat("lightAbsorptionThroughCloud", volumetricCloudRenderer.lightAbsorptionThroughCloud);
                 material.SetFloat("lightAbsorptionTowardSun", volumetricCloudRenderer.lightAbsorptionTowardSun);
                 material.SetFloat("darknessThreshold", volumetricCloudRenderer.darknessThreshold);
-                material.SetVector("params", volumetricCloudRenderer.cloudTestParams);
                 material.SetFloat("rayOffsetStrength", volumetricCloudRenderer.rayOffsetStrength);
 
                 material.SetFloat("detailNoiseScale", volumetricCloudRenderer.detailNoiseScale);
@@ -160,8 +154,6 @@ namespace VolumetricCloud
                 material.SetVector("boundsMax", volumetricCloudRenderer.container.position + volumetricCloudRenderer.container.localScale / 2);
 
                 material.SetInt("numStepsLight", volumetricCloudRenderer.numStepsLight);
-
-                material.SetVector("mapSize", new Vector4(width, height, depth, 0));
 
                 material.SetFloat("baseSpeed", volumetricCloudRenderer.baseSpeed);
                 material.SetFloat("detailSpeed", volumetricCloudRenderer.detailSpeed);

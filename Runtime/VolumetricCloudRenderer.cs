@@ -4,11 +4,10 @@ namespace VolumetricCloud
 {
     public class VolumetricCloudRenderer : MonoBehaviour
     {
-        public static VolumetricCloudRenderer Instance { private set; get; } 
-        
+        public static VolumetricCloudRenderer Instance { private set; get; }
+
         [Header ("Main")]
         public Transform container;
-        public Vector3 cloudTestParams;
 
         [Header ("March settings")]
         public int numStepsLight = 8;

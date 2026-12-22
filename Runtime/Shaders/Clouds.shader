@@ -35,13 +35,10 @@ Shader "Hidden/VolumetricCloud/Clouds"
         float3 _CloudsFrustumBR;
         float3 _CloudsCameraPos;
 
-        // Direction only - tracks the sky system's directional light transform, not its intensity/color
         float3 _CloudsSunDirection;
         float sunlightBrightness;
 
         // Shape settings
-        float4 params;
-        int3 mapSize;
         float densityMultiplier;
         float densityOffset;
         float scale;
@@ -66,7 +63,6 @@ Shader "Hidden/VolumetricCloud/Clouds"
         float lightAbsorptionThroughCloud;
         float darknessThreshold;
         float4 cloudColor;
-        float4 colB;
 
         // Animation settings
         float baseSpeed;
@@ -114,17 +110,7 @@ Shader "Hidden/VolumetricCloud/Clouds"
             return phaseParams.z + hgBlend*phaseParams.w;
         }
 
-        float beer(float d) {
-            float beer = exp(-d);
-            return beer;
-        }
-
-        float remap01(float v, float low, float high) {
-            return (v-low)/(high-low);
-        }
-
         float sampleDensity(float3 rayPos, bool withDetail = true) {
-            // Constants:
             const int mipLevel = 0;
             const float baseScale = 1/1000.0;
             const float offsetSpeed = 1/100.0;
@@ -132,7 +118,6 @@ Shader "Hidden/VolumetricCloud/Clouds"
             // Calculate texture sample positions
             float time = _Time.y;
             float3 size = boundsMax - boundsMin;
-            float3 boundsCentre = (boundsMin+boundsMax) * .5;
             float3 uvw = (size * .5 + rayPos) * baseScale * scale;
             float3 shapeSamplePos = uvw + shapeOffset * offsetSpeed + float3(time,time*0.1,time*0.2) * baseSpeed;
 

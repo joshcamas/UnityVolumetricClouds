@@ -46,7 +46,7 @@ namespace VolumetricCloud
 
         public void GenerateChannel (CloudNoiseType type, TextureChannel channel) 
         {
-            ValidateParamaters ();
+            ValidateParameters ();
             
             var shapeTexture = ShapeTexture;
             var detailTexture = DetailTexture;
@@ -75,28 +75,22 @@ namespace VolumetricCloud
 
             int activeTextureResolution = activeTexture.width;
 
-            // Set values:
             noiseCompute.SetFloat ("persistence", activeSettings.persistence);
             noiseCompute.SetInt ("resolution", activeTextureResolution);
             noiseCompute.SetVector ("channelMask", ChannelMask (channel));
 
-            // Set noise gen kernel data:
             noiseCompute.SetTexture (0, "Result", activeTexture);
             var minMaxBuffer = CreateBuffer (new int[] { int.MaxValue, 0 }, sizeof (int), "minMax", 0);
             UpdateWorley (activeSettings);
-            noiseCompute.SetTexture (0, "Result", activeTexture);
 
-            // Dispatch noise gen kernel
             int numThreadGroups = Mathf.CeilToInt (activeTextureResolution / (float) computeThreadGroupSize);
             noiseCompute.Dispatch (0, numThreadGroups, numThreadGroups, numThreadGroups);
 
-            // Set normalization kernel data:
+            // Normalize the channel to the min/max the first kernel recorded
             noiseCompute.SetBuffer (1, "minMax", minMaxBuffer);
             noiseCompute.SetTexture (1, "Result", activeTexture);
-            // Dispatch normalization kernel
             noiseCompute.Dispatch (1, numThreadGroups, numThreadGroups, numThreadGroups);
 
-            // Release buffers
             foreach (var buffer in buffersToRelease) {
                 buffer.Release ();
             }
@@ -146,7 +140,6 @@ namespace VolumetricCloud
             CreateBuffer (points, sizeof (float) * 3, bufferName);
         }
 
-        // Create buffer with some data, and set in shader. Also add to list of buffers to be released
         ComputeBuffer CreateBuffer (System.Array data, int stride, string bufferName, int kernel = 0) {
             var buffer = new ComputeBuffer (data.Length, stride, ComputeBufferType.Structured);
             buffersToRelease.Add (buffer);
@@ -174,7 +167,7 @@ namespace VolumetricCloud
             texture.filterMode = FilterMode.Bilinear;
         }
 
-        void ValidateParamaters () 
+        void ValidateParameters ()
         {
             detailResolution = Mathf.Max (1, detailResolution);
             shapeResolution = Mathf.Max (1, shapeResolution);
