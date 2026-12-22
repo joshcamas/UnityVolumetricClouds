@@ -133,8 +133,8 @@ namespace VolumetricCloud
                 material.SetFloat("densityOffset", volumetricCloudRenderer.densityOffset);
                 material.SetColor("cloudColor", volumetricCloudRenderer.cloudColor);
 
-                // TODO: drive from a directional light instead of hardcoding straight up
-                material.SetVector("_CloudsSunDirection", Vector3.up);
+                var sun = volumetricCloudRenderer.sun;
+                material.SetVector("_CloudsSunDirection", sun != null ? -sun.transform.forward : Vector3.up);
                 material.SetFloat("sunlightBrightness", volumetricCloudRenderer.sunlightBrightness);
 
                 material.SetFloat("lightAbsorptionThroughCloud", volumetricCloudRenderer.lightAbsorptionThroughCloud);

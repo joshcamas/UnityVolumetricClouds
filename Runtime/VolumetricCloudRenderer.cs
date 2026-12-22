@@ -26,6 +26,7 @@ namespace VolumetricCloud
         public Vector3 detailOffset;
 
         [Header ("Lighting")]
+        public Light sun;
         public float lightAbsorptionTowardSun = 1;
         [Range (0, 1)]
         public float darknessThreshold = .2f;
